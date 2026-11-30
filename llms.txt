@@ -25,6 +25,7 @@
 ## Pages
 - [How it works / rules](https://pubgolf.eu/en/how-it-works/)
 - [Pub golf rules: how to play, scorecard, tips](https://pubgolf.eu/en/pub-golf-rules/)
+- [Pub golf guides: how many holes, scoring, challenges, team names, route planning, alcohol-free, company events](https://pubgolf.eu/en/guides/)
 - [About Pubgolf](https://pubgolf.eu/en/about/)
 - [All cities](https://pubgolf.eu/en/cities/)
 - [Company events and team outings](https://pubgolf.eu/en/company-events/)
