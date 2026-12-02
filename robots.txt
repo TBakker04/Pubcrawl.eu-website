@@ -18,4 +18,5 @@ Disallow: /copenhagen/
 Disallow: /leiden/
 Disallow: /madrid/
 Disallow: /rome/
+Disallow: /london/
 Sitemap: https://pubgolf.eu/sitemap.xml
