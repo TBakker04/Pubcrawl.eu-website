@@ -21,4 +21,5 @@ Disallow: /rome/
 Disallow: /london/
 Disallow: /berlin/
 Disallow: /haarlem/
+Disallow: /utrecht/
 Sitemap: https://pubgolf.eu/sitemap.xml
