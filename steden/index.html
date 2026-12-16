@@ -4,15 +4,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Alle pubgolfs · Pubgolf</title>
-<meta name="description" content="Alle steden waar je Pubgolf kunt spelen: kies je baan, van Milaan tot Boedapest.">
+<title>Pubcrawl als spel in 15 Europese steden: alle Pubgolf-banen</title>
+<meta name="description" content="Alle steden waar je Pubgolf speelt, de pubcrawl als spel: Milaan, Amsterdam, Barcelona, Praag, Dublin, Lissabon, Boedapest, Krakau, Valencia, Kopenhagen, Leiden, Madrid, Rome, Londen, Berlijn. €5 per groep, 2–12 spelers.">
 <link rel="canonical" href="https://pubgolf.eu/steden/">
 <link rel="alternate" hreflang="nl" href="https://pubgolf.eu/steden/">
 <link rel="alternate" hreflang="en" href="https://pubgolf.eu/en/cities/">
 <link rel="alternate" hreflang="x-default" href="https://pubgolf.eu/en/cities/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Alle pubgolfs · Pubgolf">
-<meta property="og:description" content="Pub golf als avondvullend spel: elke bar is een hole, je telefoon is de scorekaart. In Milaan, Amsterdam, Barcelona, Praag, Dublin of Lissabon, met 2 tot 6 teams.">
+<meta property="og:title" content="Pubcrawl als spel in 15 Europese steden: alle Pubgolf-banen">
+<meta property="og:description" content="Alle steden waar je Pubgolf speelt, de pubcrawl als spel: Milaan, Amsterdam, Barcelona, Praag, Dublin, Lissabon, Boedapest, Krakau, Valencia, Kopenhagen, Leiden, Madrid, Rome, Londen, Berlijn. €5 per groep, 2–12 spelers.">
 <meta property="og:url" content="https://pubgolf.eu/steden/">
 <meta property="og:image" content="https://pubgolf.eu/assets/og_home.jpg">
 <meta property="og:image:width" content="1200">
@@ -274,5 +274,17 @@ a{color:#F2D16B}a:hover{color:#FFFFFF}
 <script src="/reviews.js?v=4" defer></script>
 <script src="/analytics.js" defer></script>
 <script src="/news.js" defer></script>
+<script>
+(function () {
+  try { if (/^nl/i.test(navigator.language || '') || sessionStorage.getItem('pg_lang_hint')) return; } catch (e) { return; }
+  var l = document.querySelector('link[rel="alternate"][hreflang="en"]'); if (!l) return;
+  var b = document.createElement('div'); b.setAttribute('role', 'note');
+  b.style.cssText = 'background:#F2D16B;color:#13241C;font:700 15px Archivo,Helvetica,sans-serif;display:flex;justify-content:center;align-items:center;gap:14px;padding:10px 44px 10px 16px;position:relative;text-align:center';
+  b.innerHTML = '<a href="' + new URL(l.href).pathname + '" style="color:#13241C;text-decoration:underline;text-underline-offset:3px">This page in English \u2192</a>' +
+    '<button type="button" aria-label="Close" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:none;font:700 20px Archivo,sans-serif;color:#13241C;cursor:pointer">\u00d7</button>';
+  b.querySelector('button').onclick = function () { b.remove(); try { sessionStorage.setItem('pg_lang_hint', '1'); } catch (e) {} };
+  document.body.insertBefore(b, document.body.firstChild);
+})();
+</script>
 </body>
 </html>

@@ -35,3 +35,6 @@
 - [Terms](https://pubgolf.eu/voorwaarden.html)
 - [Privacy](https://pubgolf.eu/privacy.html)
 - Dutch version: https://pubgolf.eu/
+
+## More
+- [Full facts: every city, FAQ and guides in plain text](https://pubgolf.eu/llms-full.txt)

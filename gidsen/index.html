@@ -239,5 +239,17 @@ a{color:#F2D16B}a:hover{color:#FFFFFF}
 <script src="/reviews.js?v=4" defer></script>
 <script src="/analytics.js" defer></script>
 <script src="/news.js" defer></script>
+<script>
+(function () {
+  try { if (/^nl/i.test(navigator.language || '') || sessionStorage.getItem('pg_lang_hint')) return; } catch (e) { return; }
+  var l = document.querySelector('link[rel="alternate"][hreflang="en"]'); if (!l) return;
+  var b = document.createElement('div'); b.setAttribute('role', 'note');
+  b.style.cssText = 'background:#F2D16B;color:#13241C;font:700 15px Archivo,Helvetica,sans-serif;display:flex;justify-content:center;align-items:center;gap:14px;padding:10px 44px 10px 16px;position:relative;text-align:center';
+  b.innerHTML = '<a href="' + new URL(l.href).pathname + '" style="color:#13241C;text-decoration:underline;text-underline-offset:3px">This page in English \u2192</a>' +
+    '<button type="button" aria-label="Close" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:none;font:700 20px Archivo,sans-serif;color:#13241C;cursor:pointer">\u00d7</button>';
+  b.querySelector('button').onclick = function () { b.remove(); try { sessionStorage.setItem('pg_lang_hint', '1'); } catch (e) {} };
+  document.body.insertBefore(b, document.body.firstChild);
+})();
+</script>
 </body>
 </html>
