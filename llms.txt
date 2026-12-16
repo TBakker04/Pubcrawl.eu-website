@@ -25,6 +25,7 @@
 - [Pubgolf Berlin](https://pubgolf.eu/en/cities/berlin/): 18 holes
 
 ## Pages
+- [Pub crawl as a game: self-guided pub crawl in every city, how it compares with a guided tour](https://pubgolf.eu/en/pub-crawl-game/)
 - [How it works / rules](https://pubgolf.eu/en/how-it-works/)
 - [Pub golf rules: how to play, scorecard, tips](https://pubgolf.eu/en/pub-golf-rules/)
 - [Pub golf guides: how many holes, scoring, challenges, team names, route planning, alcohol-free, company events](https://pubgolf.eu/en/guides/)

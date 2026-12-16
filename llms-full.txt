@@ -8,7 +8,7 @@
 - Operated by ForkitLeiden. Contact: bookings@forkit.nl. Instagram: https://www.instagram.com/pubgolf.eu/
 
 ## About Pubgolf
-Pubgolf turns a pub crawl into a game: every bar is a hole, your phone is the scorecard and the lowest score wins. In 15 European cities, no app needed.
+Pubgolf turns a pub crawl into a game : every bar is a hole, your phone is the scorecard and the lowest score wins. In 15 European cities, no app needed.
 
 ## Frequently asked questions
 Q: What is pub golf?
@@ -486,6 +486,23 @@ Q: What is a good team name for an alcohol-free team?
 A: Tee-Totallers: a golf term and a wink at the same time.
 Q: How many players are in a pub golf team?
 A: Usually 2 to 4. In Pubgolf you play with 2 to 12 players in 2 to 6 teams.
+
+### Pub Crawl Game: a Self-Guided Pub Crawl in 15 European Cities – Pubgolf
+URL: https://pubgolf.eu/en/pub-crawl-game/
+Q: How much does the pub crawl cost?
+A: Now €5 per group (one game code, up to 12 players): an introductory price, soon it will be €10. You pay for your own drinks in the bars.
+Q: How many bars and how long does it take?
+A: Depending on the city, 13–18 bars. Plan on about 5 to 6.5 hours; every city page shows the duration and the start times.
+Q: Do we need to download an app?
+A: No. The game runs in the browser. Open the link with your game code and the scores update live on every phone.
+Q: How many people can play?
+A: From 2 to 12 players, split into 2 to 6 teams. With more people we turn it into a group event with one leaderboard.
+Q: Do you have to drink alcohol?
+A: No. An alcohol-free drink counts the same in the score. It is a game, not a drinking contest: the lowest score wins. 18+ only.
+Q: Can we choose our own day and start time?
+A: Yes. You choose the day and a start time within the city’s window, so every bar along the way is open.
+Q: What is the difference with pub golf?
+A: Pub golf is a pub crawl with golf rules: every bar is a hole and you keep a score. We turn it into a complete game with a route, challenges and a live scoreboard.
 
 ### Pub golf rules: how to play pub golf (with scorecard) – Pubgolf
 URL: https://pubgolf.eu/en/pub-golf-rules/
