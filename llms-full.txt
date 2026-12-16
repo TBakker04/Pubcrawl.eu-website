@@ -504,22 +504,24 @@ A: Yes. You choose the day and a start time within the city’s window, so every
 Q: What is the difference with pub golf?
 A: Pub golf is a pub crawl with golf rules: every bar is a hole and you keep a score. We turn it into a complete game with a route, challenges and a live scoreboard.
 
-### Pub golf rules: how to play pub golf (with scorecard) – Pubgolf
+### Pub golf rules: what pub golf is and how our game works – Pubgolf
 URL: https://pubgolf.eu/en/pub-golf-rules/
 Q: What is pub golf?
-A: A pub crawl played like golf: every bar is a hole, you keep a score per hole and the lowest total score wins.
-Q: How many bars does a pub golf course have?
-A: Usually 9 or 18, just like a golf course. Pubgolf courses have 13 to 18 holes, depending on the city.
+A: A pub crawl played like golf: every bar is a hole, each team keeps a score per hole and the lowest total score wins. With Pubgolf you play it as a ready-made game on your phone.
+Q: How many holes does a Pubgolf course have?
+A: Depending on the city, 13–18 holes, with a backup bar a few minutes away at every hole.
 Q: How long does pub golf take?
-A: Count on about 20 minutes per hole, including walking. A 9-hole course takes about 3 hours, 18 holes a whole afternoon and evening.
+A: Plan on about 5 to 6.5 hours, depending on the city. Every city page shows the duration and the start times when every bar is open.
 Q: Do you have to drink alcohol to play pub golf?
 A: No. In Pubgolf an alcohol-free drink counts exactly the same. It's a game, not a drinking contest, and it's 18+ only.
 Q: How many people do you need for pub golf?
-A: From 2 players. In Pubgolf you play with 2 to 12 players in 2 to 6 teams; larger groups play in several groups on one live leaderboard.
+A: In Pubgolf you play with 2 to 12 players in 2 to 6 teams. Larger groups play in several groups on one live leaderboard.
+Q: Do you need an app or a scorecard?
+A: No. The game runs in the browser: open the link with your game code and the scoreboard updates live on every phone. Your game code is in your inbox within a minute.
 Q: What is the difference between pub golf and a normal pub crawl?
-A: Pub golf has a set course, a score and a winner. Challenges, a quiz and games along the way turn it into a competition, while a pub crawl is mostly going from bar to bar.
+A: Pub golf has a set course, a score and a winner. In Pubgolf a city quiz, photo challenges, special holes and the casino alarm turn it into a competition until the last bar.
 Q: Where can I play pub golf?
-A: Anywhere with bars close together. Ready-made Pubgolf courses are available in 15 cities, including Amsterdam, Barcelona, Prague, Dublin, Lisbon, Budapest, Kraków, Valencia, Copenhagen, Madrid, Milan and Leiden.
+A: Ready-made Pubgolf courses are available in 15 European cities, including Amsterdam, Barcelona, Prague, Dublin, Lisbon, Budapest, Kraków, Valencia, Copenhagen, Madrid, Milan, Rome, London, Berlin and Leiden.
 
 ### How Pubgolf works – the rules explained simply
 URL: https://pubgolf.eu/en/how-it-works/
