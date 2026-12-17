@@ -24,4 +24,5 @@ Disallow: /haarlem/
 Disallow: /utrecht/
 Disallow: /antwerpen/
 Disallow: /porto/
+Disallow: /vienna/
 Sitemap: https://pubgolf.eu/sitemap.xml
