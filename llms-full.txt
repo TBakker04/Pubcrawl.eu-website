@@ -1,6 +1,6 @@
 # Pubgolf
 
-> Pubgolf (pubgolf.eu) turns a pub crawl into a game: every bar is a hole, your phone is the scorecard and the lowest score wins. Ready-made routes in 24 European cities, for 2 to 12 players in 2 to 6 teams. 18+. A game, not a drinking contest: alcohol-free drinks count the same.
+> Pubgolf (pubgolf.eu) turns a pub crawl into a game: every bar is a hole, your phone is the scorecard and the lowest score wins. Ready-made routes in 25 European cities, for 2 to 12 players in 2 to 6 teams. 18+. A game, not a drinking contest: alcohol-free drinks count the same.
 
 - Price: €5 per group (introductory price, later €10). One game code for the whole group, sent by email. Erasmus students play for free until 31 January 2027 (code via Instagram DM @pubgolf.eu).
 - How it works: book a city, date and start time; open the link on your phones (no app); walk the route; along the way special holes, a city quiz, photo challenges and a casino alarm every 45 minutes.
@@ -8,7 +8,7 @@
 - Operated by ForkitLeiden. Contact: bookings@forkit.nl. Instagram: https://www.instagram.com/pubgolf.eu/
 
 ## About Pubgolf
-Pubgolf turns a pub crawl into a game : every bar is a hole, your phone is the scorecard and the lowest score wins. In 24 European cities, no app needed.
+Pubgolf turns a pub crawl into a game : every bar is a hole, your phone is the scorecard and the lowest score wins. In 25 European cities, no app needed.
 
 ## Frequently asked questions
 Q: What is pub golf?
@@ -81,6 +81,33 @@ Q: On which days can you play Pubgolf Antwerp?
 A: Wednesday to Saturday: on Mondays a few cafés on the route are closed, and on Sundays and Tuesdays you may need a reserve café. Start between 17:00 and 20:00; on Fridays and Saturdays you can start as late as 21:00, because the student cafés on the Stadswaag stay open deep into the night.
 Q: What are the options for a pub crawl or bar crawl in Antwerpen?
 A: Roughly three: a guided pub crawl with a large group (a set date and time, a guide, you pay per person); planning your own bar route (free, but you research the bars and opening hours yourself); or a self-guided pub crawl game like Pubgolf Antwerpen: a ready-made route of 15 bars with challenges, a city quiz and a live scoreboard, for your own group, on the day you choose, for €5 per group.
+Q: Guided or self-guided pub crawl: what is the difference?
+A: On a guided pub crawl you follow a guide with people you don’t know, at a set time and pace. On a self-guided pub crawl you go with your own group, choose your own start time and pace, and nobody tells you when to move on. Pubgolf adds the game: every bar is a hole, with a quiz, photo challenges and a scoreboard.
+
+### Pub Crawl Athens: Pub Golf Game with 15 Bars – Pubgolf
+URL: https://pubgolf.eu/en/cities/athens/
+Pub crawl in Athens as a game: 15 holes from Plaka past Syntagma Square and Monastiraki Square to Psyrri. For 2 to 6 teams. Yamas!
+A classic pub crawl or bar crawl in Athens means following a guide with a big group. Pubgolf is a self-guided pub crawl you play as a game: just your own group, at your own pace, on the day you choose. Every bar is a hole, your phone keeps the score and the lowest score wins.
+- 15 bars, one route: researched and tested, with a backup bar near every hole.
+- No guide, no big group: 2 to 12 players in 2 to 6 teams.
+- More than a pub crawl: a city quiz, photo challenges, special holes and a casino round every 45 minutes.
+- €5 for the whole group (introductory price), not per person. You pay for your own drinks at the bar.
+- No app, no account: your game code is in your inbox within a minute. Open the link on your phones and play.
+- A game, not a drinking contest: alcohol-free counts exactly the same. 18+.
+Q: How long does Pubgolf Athens take?
+A: Plan about 5.5 hours. The course has 15 bars and goes through Plaka, past Syntagma Square and Monastiraki Square to Psyrri, with short walks. You play at your own pace.
+Q: Where does the route start and end?
+A: You start in Plaka and finish in Psyrri. Which bar comes next is only revealed on your phone at each hole.
+Q: What time can we start?
+A: You choose a start time every day between 17:00 and 20:30, so that every bar on the route is open. If a bar is closed anyway, the game points you to a backup bar nearby.
+Q: Can we play alcohol-free?
+A: Yes. An alcohol-free drink counts exactly the same in the score as any other drink. Every bar has alcohol-free beer and soft drinks; try a Loux, a Greek lemonade.
+Q: What does it cost?
+A: Now €5 per group (introductory price), for up to 12 players in 2 to 6 teams. You pay for drinks yourselves in the bars. No app needed: the game runs in the browser.
+Q: On which days can you play Pubgolf Athens?
+A: Every day. Start between 17:00 and 20:30. Athens goes out late: in Psyrri the bars stay open until three or four. On Mondays and Tuesdays a few bars on the route are closed; the game then sends you to a reserve bar around the corner.
+Q: What are the options for a pub crawl or bar crawl in Athens?
+A: Roughly three: a guided pub crawl with a large group (a set date and time, a guide, you pay per person); planning your own bar route (free, but you research the bars and opening hours yourself); or a self-guided pub crawl game like Pubgolf Athens: a ready-made route of 15 bars with challenges, a city quiz and a live scoreboard, for your own group, on the day you choose, for €5 per group.
 Q: Guided or self-guided pub crawl: what is the difference?
 A: On a guided pub crawl you follow a guide with people you don’t know, at a set time and pace. On a self-guided pub crawl you go with your own group, choose your own start time and pace, and nobody tells you when to move on. Pubgolf adds the game: every bar is a hole, with a quiz, photo challenges and a scoreboard.
 
@@ -716,7 +743,7 @@ A: Ideally 3 to 10 minutes on foot. Longer and the group falls apart.
 Q: Why a backup bar?
 A: On Friday and Saturday nights there is always a bar that is full or closed. With a backup bar nearby the night just carries on.
 Q: Are there ready-made pub golf routes?
-A: Yes. Pubgolf has researched and tested courses in 24 European cities, with a backup bar for every hole.
+A: Yes. Pubgolf has researched and tested courses in 25 European cities, with a backup bar for every hole.
 
 ### 30 pub golf challenges: pub games for every hole – Pubgolf
 URL: https://pubgolf.eu/en/guides/pub-golf-challenges/
@@ -734,7 +761,7 @@ A: Pubgolf has its own challenges in every city: a city quiz, photo challenges, 
 
 ### Pub golf as a company event or Christmas party: how it works – Pubgolf
 URL: https://pubgolf.eu/en/guides/pub-golf-company-event/
-We set it up for you. For a department or the whole company we run several games at once, with staggered starts and one live leaderboard for everyone. That works in 24 European cities, in your own city and in your own brand style. You get a fixed-price proposal up front.
+We set it up for you. For a department or the whole company we run several games at once, with staggered starts and one live leaderboard for everyone. That works in 25 European cities, in your own city and in your own brand style. You get a fixed-price proposal up front.
 Q: Is pub golf a good company event?
 A: Yes. Mixed teams, challenges and one leaderboard make sure everyone joins in, including colleagues who don’t drink: alcohol-free counts exactly the same. 18+ only.
 Q: How big can the group be?
@@ -764,7 +791,7 @@ A: Tee-Totallers: a golf term and a wink at the same time.
 Q: How many players are in a pub golf team?
 A: Usually 2 to 4. In Pubgolf you play with 2 to 12 players in 2 to 6 teams.
 
-### Pub Crawl Game: a Self-Guided Pub Crawl in 24 European Cities – Pubgolf
+### Pub Crawl Game: a Self-Guided Pub Crawl in 25 European Cities – Pubgolf
 URL: https://pubgolf.eu/en/pub-crawl-game/
 Q: How much does the pub crawl cost?
 A: Now €5 per group (one game code, up to 12 players): an introductory price, soon it will be €10. You pay for your own drinks in the bars.
@@ -798,7 +825,7 @@ A: No. The game runs in the browser: open the link with your game code and the s
 Q: What is the difference between pub golf and a normal pub crawl?
 A: Pub golf has a set course, a score and a winner. In Pubgolf a city quiz, photo challenges, special holes and the casino alarm turn it into a competition until the last bar.
 Q: Where can I play pub golf?
-A: Ready-made Pubgolf courses are available in 24 European cities, including Amsterdam, Barcelona, Prague, Dublin, Lisbon, Budapest, Kraków, Valencia, Copenhagen, Madrid, Milan, Rome, London, Berlin and Leiden.
+A: Ready-made Pubgolf courses are available in 25 European cities, including Amsterdam, Barcelona, Prague, Dublin, Lisbon, Budapest, Kraków, Valencia, Copenhagen, Madrid, Milan, Rome, London, Berlin and Leiden.
 
 ### How Pubgolf works – the rules explained simply
 URL: https://pubgolf.eu/en/how-it-works/

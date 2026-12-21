@@ -29,4 +29,5 @@ Disallow: /sevilla/
 Disallow: /cologne/
 Disallow: /ghent/
 Disallow: /edinburgh/
+Disallow: /athens/
 Sitemap: https://pubgolf.eu/sitemap.xml
