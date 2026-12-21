@@ -27,4 +27,5 @@ Disallow: /porto/
 Disallow: /vienna/
 Disallow: /sevilla/
 Disallow: /cologne/
+Disallow: /ghent/
 Sitemap: https://pubgolf.eu/sitemap.xml
