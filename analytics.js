@@ -51,13 +51,18 @@
   window.gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
 
   var gaOn = false, clOn = false;
+  /* Spelcodes, betaalsessies en event-ids nooit naar GA4 of Clarity: die parameters gaan uit de gemeten URL
+     (UTM en lang blijven staan). Clarity neemt de hele pagina op en kent geen eigen URL: op pagina's met een code in de link draait het niet. */
+  var SECRET = ['c', 'code', 's', 'e', 'session_id'];
+  function cleanUrl(h) { try { var u = new URL(h || location.href); SECRET.forEach(function (k) { u.searchParams.delete(k); }); u.hash = ''; return u.toString(); } catch (e) { return location.origin + location.pathname; } }
+  function hasSecret() { try { var q = new URLSearchParams(location.search); return SECRET.some(function (k) { return q.has(k); }); } catch (e) { return true; } }
   function loadGA() {
     if (gaOn || !CFG.ga4) return; gaOn = true;
     var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + CFG.ga4; document.head.appendChild(s);
-    window.gtag('js', new Date()); window.gtag('config', CFG.ga4, { anonymize_ip: true });
+    window.gtag('js', new Date()); window.gtag('config', CFG.ga4, { anonymize_ip: true, page_location: cleanUrl(), page_referrer: document.referrer ? cleanUrl(document.referrer) : '' });
   }
   function loadClarity() {
-    if (clOn || !CFG.clarity) return; clOn = true;
+    if (clOn || !CFG.clarity || hasSecret()) return; clOn = true;
     (function (c, l, a, r, i, t, y) { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); }; t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, 'clarity', 'script', CFG.clarity);
   }
   function eraseCookies() {
