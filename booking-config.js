@@ -8,7 +8,7 @@
 // turnstile: Site Key van Cloudflare Turnstile (anti-spam). Dan krijgt elke boeking naar het script een token mee (veld cf);
 //            het script controleert dat pas als turnstile = aan in de Sheet staat. Onzichtbaar, behalve als Cloudflare twijfelt.
 window.PC_BOOKING = { api: '', script: 'https://script.google.com/macros/s/AKfycbweMnkWwOdYBanmhGra8A90J9nA_mUrLLg6rPN1U_l2gQjfRAaDiZLUUJXc9qjAihr9/exec', request: 'bookings@forkit.nl', freeCodes: ['ERASMUS', 'WINNER'], price: 5, paid: false,
-  turnstile: '' };   // Cloudflare Turnstile Site Key (openbaar); leeg = geen controle
+  turnstile: '0x4AAAAAAG69pfuNYTecb6HV' };   // Cloudflare Turnstile Site Key (openbaar); leeg = geen controle
 
 /* Turnstile voor het boekformulier: de stadspagina's posten zelf met fetch(cfg.script). Hier haken we daarop in, zodat geen
    enkele stadspagina hoeft te veranderen: een boeking (POST zonder type) krijgt eerst een token. Reviews en aanvragen niet. */
