@@ -32,4 +32,5 @@ Disallow: /edinburgh/
 Disallow: /athens/
 Disallow: /breda/
 Disallow: /munich/
+Disallow: /brussels/
 Sitemap: https://pubgolf.eu/sitemap.xml
