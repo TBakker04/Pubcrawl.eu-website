@@ -4,84 +4,154 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Spelcodes beheren</title>
+<title>Pubgolf admin</title>
 <style>
-  :root { color-scheme: dark; --paper: #F7F5F0; --muted: #A9BDB4; --red: #B5121B; --gold: #F2D16B; }
+  :root { color-scheme: dark; --bg: #07211A; --panel: #0E3B2C; --line: rgba(247,245,240,.14); --paper: #F7F5F0; --muted: #A9BDB4; --red: #B5121B; --gold: #F2D16B; --ok: #7BE0A6; --bad: #FF9A92; }
   * { box-sizing: border-box; }
-  body { margin: 0; padding: 20px 16px 48px; background: #0E3B2C; color: var(--paper); font: 16px/1.45 -apple-system, system-ui, Arial, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  body { margin: 0; background: var(--bg); color: var(--paper); font: 16px/1.45 -apple-system, system-ui, "Segoe UI", Arial, sans-serif; }
+  [hidden] { display: none !important; }
+  .top { position: sticky; top: 0; z-index: 5; background: rgba(7,33,26,.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .top-in { max-width: 1100px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .brand { font-weight: 900; letter-spacing: .08em; font-size: 18px; }
+  .brand span { color: var(--gold); font-weight: 700; letter-spacing: .02em; margin-left: 6px; font-size: 15px; }
+  .top .msg { margin-left: auto; color: var(--muted); font-size: 14px; min-height: 0; }
+  .tabs { max-width: 1100px; margin: 0 auto; padding: 0 12px; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { background: transparent; color: var(--muted); border-radius: 0; border-bottom: 3px solid transparent; padding: 12px 12px 10px; min-height: 0; white-space: nowrap; font-size: 15px; }
+  .tabs button.on { color: var(--paper); border-bottom-color: var(--gold); }
+  .tabs button i { font-style: normal; font-size: 12px; font-weight: 800; background: rgba(247,245,240,.14); color: var(--paper); border-radius: 999px; padding: 2px 7px; margin-left: 6px; }
+  .tabs button i.hot { background: var(--red); }
+  main { max-width: 1100px; margin: 0 auto; padding: 18px 16px 56px; display: flex; flex-direction: column; gap: 16px; }
   h1 { font-size: 28px; margin: 0; }
-  h2 { font-size: 19px; margin: 0 0 10px; }
+  h2 { font-size: 20px; margin: 0; }
   p { margin: 0; color: var(--muted); }
-  .card { background: rgba(0,0,0,.25); border: 1px solid rgba(247,245,240,.18); border-radius: 12px; padding: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; cursor: pointer; }
+  .stat b { display: block; font-size: 26px; line-height: 1.1; }
+  .stat span { font-size: 13px; color: var(--muted); }
+  .stat.warn b { color: var(--gold); }
   button { font: 700 15px/1 inherit; font-family: inherit; color: #fff; background: var(--red); border: 0; border-radius: 999px; padding: 12px 18px; min-height: 44px; cursor: pointer; }
-  button.alt { background: transparent; border: 2px solid rgba(247,245,240,.6); color: var(--paper); }
+  button.alt { background: transparent; border: 2px solid rgba(247,245,240,.5); color: var(--paper); }
+  button.sm { padding: 7px 12px; min-height: 34px; font-size: 13px; }
   button:disabled { opacity: .5; cursor: default; }
   label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
   input, select { font: 16px inherit; font-family: inherit; color: #13241C; background: var(--paper); border: 0; border-radius: 8px; padding: 10px 12px; min-height: 44px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; align-items: end; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; align-items: end; }
   .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .msg { min-height: 1.4em; color: var(--gold); }
   .new { font: 800 26px/1.1 ui-monospace, Menlo, monospace; letter-spacing: .06em; color: var(--gold); word-break: break-all; }
+  .made { background: rgba(242,209,107,.08); border: 1px solid rgba(242,209,107,.35); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .tools input, .tools select { min-height: 38px; padding: 7px 10px; font-size: 15px; }
+  .tools input[type=search] { flex: 1 1 200px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chips button { background: transparent; border: 1.5px solid var(--line); color: var(--muted); padding: 7px 12px; min-height: 34px; font-size: 13px; }
+  .chips button.on { background: var(--paper); color: #13241C; border-color: var(--paper); }
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th, td { text-align: left; padding: 10px 6px; border-bottom: 1px solid rgba(247,245,240,.15); vertical-align: top; }
+  th, td { text-align: left; padding: 10px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
   th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
   td.code { font: 700 14px ui-monospace, Menlo, monospace; white-space: nowrap; }
   .off { opacity: .5; }
-  .tag { display: inline-block; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 3px 8px; background: rgba(123,224,166,.18); color: #7BE0A6; }
-  .tag.no { background: rgba(255,154,146,.18); color: #FF9A92; }
-  td .row button { padding: 8px 12px; min-height: 36px; font-size: 13px; }
-  @media (max-width: 600px) { th:nth-child(3), td:nth-child(3) { display: none; } }
+  .tag { display: inline-block; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 3px 8px; background: rgba(123,224,166,.18); color: var(--ok); }
+  .tag.no { background: rgba(255,154,146,.18); color: var(--bad); }
+  .tag.city { background: rgba(247,245,240,.12); color: var(--paper); }
+  td .row button { padding: 7px 11px; min-height: 34px; font-size: 13px; }
+  .cities { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 8px; }
+  .ct { background: rgba(0,0,0,.18); border: 1px solid var(--line); border-left: 4px solid var(--ok); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .ct b { font-size: 15px; display: flex; justify-content: space-between; gap: 6px; }
+  .ct b em { font-style: normal; font-size: 11px; font-weight: 800; color: #13241C; background: var(--gold); border-radius: 999px; padding: 1px 7px; align-self: center; }
+  .ct span { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ct.miss { border-left-color: var(--bad); } .ct.miss span { color: var(--bad); }
+  .ct.fresh { border-left-color: var(--gold); }
+  .upl { display: inline-flex; align-items: center; cursor: pointer; padding: 11px 18px; border-radius: 999px; background: var(--red); color: #fff; font-weight: 700; font-size: 15px; }
+  .note { font-size: 14px; }
+  @media (max-width: 700px) {
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #listcard table thead { display: none; }
+    #listcard tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    #listcard td { border: 0; padding: 2px 0; }
+    #listcard td:nth-child(3) { display: none; }
+    #listcard td:nth-child(5) { grid-column: 1 / -1; }
+    #reviewcard th:nth-child(2), #reviewcard td:nth-child(2) { display: none; }
+  }
 </style>
 </head>
 <body>
+<div class="top">
+  <div class="top-in"><div class="brand">PUBGOLF<span>admin</span></div><span class="msg" id="who"></span><button class="alt sm" id="signin">Inloggen met Google</button></div>
+  <nav class="tabs" id="tabs" hidden>
+    <button data-tab="maker">Nieuwe code</button>
+    <button data-tab="listcard">Spelcodes<i id="n-games"></i></button>
+    <button data-tab="contentcard">Steden<i id="n-cities"></i></button>
+    <button data-tab="reviewcard">Reviews<i id="n-reviews"></i></button>
+    <button data-tab="cleancard">Onderhoud</button>
+  </nav>
+</div>
 <main>
-  <h1>Spelcodes</h1>
-  <p>Maak een spelcode per groep. De groep opent de link en speelt in een eigen spel. Alleen de beheerder kan hier inloggen.</p>
-
   <div class="card" id="login">
-    <div class="row"><button id="signin">Inloggen met Google</button><span class="msg" id="who"></span></div>
+    <h1>Spelcodes beheren</h1>
+    <p>Maak spelcodes, beheer de stadsinhoud en zet reviews online. Alleen de beheerder kan hier inloggen.</p>
+    <div class="row"><button id="signin2">Inloggen met Google</button></div>
+  </div>
+
+  <div class="stats" id="stats" hidden>
+    <div class="stat" data-go="listcard" data-f="actief"><b id="s-live">–</b><span>actieve spellen</span></div>
+    <div class="stat" data-go="listcard" data-f="komend"><b id="s-soon">–</b><span>komende 7 dagen</span></div>
+    <div class="stat" data-go="contentcard"><b id="s-cities">–</b><span>steden live</span></div>
+    <div class="stat" data-go="reviewcard"><b id="s-rev">–</b><span>reviews wachten</span></div>
   </div>
 
   <div class="card" id="maker" hidden>
-    <h2>Nieuwe spelcode</h2>
+    <div class="head"><h2>Nieuwe spelcode</h2></div>
     <div class="grid">
       <label>Stad<select id="city"></select></label>
       <label>Voor wie (naam, e-mail of telefoon)<input id="label" type="text" maxlength="120" placeholder="Bijv. Lisa · lisa@mail.com"></label>
       <label>Aantal spelers<select id="players"></select></label>
       <label>Speeldatum<input id="playdate" type="date"></label>
-      <label>E-mail van de groep (de spelcode wordt automatisch gemaild)<input id="email" type="email" maxlength="200" placeholder="Optioneel, bijv. lisa@mail.com"></label>
       <label>Starttijd<input id="start" type="time" value="18:00"></label>
+      <label>E-mail van de groep (optioneel, wordt automatisch gemaild)<input id="email" type="email" maxlength="200" placeholder="lisa@mail.com"></label>
       <label>Taal van de mail<select id="mlang"><option value="en">English</option><option value="nl">Nederlands</option></select></label>
       <button id="make">Maak spelcode</button>
     </div>
-    <div id="made" hidden style="margin-top:14px">
+    <div class="made" id="made" hidden>
       <div class="new" id="newcode"></div>
       <p class="msg" id="mailstate"></p>
-      <div class="row" style="margin-top:10px"><button class="alt" id="copy">Kopieer link</button><button class="alt" id="wa">Stuur via WhatsApp</button><button class="alt" id="mail">Stuur per mail</button></div>
+      <div class="row"><button class="alt sm" id="copy">Kopieer link</button><button class="alt sm" id="wa">Stuur via WhatsApp</button><button class="alt sm" id="mail">Stuur per mail</button></div>
     </div>
     <p class="msg" id="mmsg"></p>
-    <p style="margin-top:8px">De code werkt op de speeldatum en de dag erna (bijvoorbeeld als het regent). Daarna stopt hij. 30 dagen later wist "Opruimen" het hele spel.</p>
-  </div>
-
-  <div class="card" id="contentcard" hidden>
-    <h2>Stadsinhoud</h2>
-    <p>De route, bars, drankjes, quiz en speciale holes staan niet in de website zelf. Ze staan hier in de database en elke spelcode krijgt een eigen kopie die alleen met die code te openen is. Upload na elke nieuwe versie het bestand <b>packs/&lt;stad&gt;.json</b> uit de broncode en druk daarna op "Bijwerken in actieve spellen".</p>
-    <div id="cstatus" style="margin:10px 0"></div>
-    <div class="row"><label class="alt" style="display:inline-flex;flex-direction:row;align-items:center;cursor:pointer;padding:10px 16px;border-radius:999px;border:2px solid currentColor">Upload stadsinhoud (.json)<input type="file" id="packfile" accept="application/json,.json" hidden></label>
-    <button class="alt" id="spread">Bijwerken in actieve spellen</button></div>
-    <p class="msg" id="pmsg"></p>
+    <p class="note">De code werkt op de speeldatum en de dag erna (bijvoorbeeld als het regent). Daarna stopt hij. 30 dagen later wist "Opruimen" het hele spel.</p>
   </div>
 
   <div class="card" id="listcard" hidden>
-    <div class="row" style="justify-content:space-between"><h2>Alle spelcodes</h2><button class="alt" id="reload">Vernieuwen</button></div>
+    <div class="head"><h2>Spelcodes</h2><button class="alt sm" id="reload">Vernieuwen</button></div>
+    <div class="tools">
+      <div class="chips" id="gfilter"><button data-f="actief" class="on">Actief</button><button data-f="komend">Komend</button><button data-f="alles">Alles</button></div>
+      <input type="search" id="gsearch" placeholder="Zoek op code, naam of stad">
+      <select id="gcity"><option value="">Alle steden</option></select>
+    </div>
     <table><thead><tr><th>Code</th><th>Voor wie</th><th>Spelers</th><th>Speeldatum</th><th></th></tr></thead><tbody id="rows"></tbody></table>
     <p class="msg" id="lmsg"></p>
   </div>
 
+  <div class="card" id="contentcard" hidden>
+    <div class="head"><h2>Steden</h2><button class="alt sm" id="creload">Vernieuwen</button></div>
+    <p class="note">Route, bars, drankjes, quiz en speciale holes staan niet in de website, maar hier in de database. Upload na elke nieuwe versie <b>packs/&lt;stad&gt;.json</b> uit de broncode en druk daarna op "Bijwerken in actieve spellen".</p>
+    <div class="row"><label class="upl">Upload stadsinhoud (.json)<input type="file" id="packfile" accept="application/json,.json" hidden></label>
+    <button class="alt" id="spread">Bijwerken in actieve spellen</button></div>
+    <p class="msg" id="pmsg"></p>
+    <div class="tools">
+      <input type="search" id="csearch" placeholder="Zoek een stad">
+      <div class="chips" id="csort"><button data-s="new" class="on">Laatst bijgewerkt</button><button data-s="abc">A–Z</button></div>
+    </div>
+    <p class="note" id="csum"></p>
+    <div class="cities" id="cstatus"></div>
+  </div>
+
   <div class="card" id="reviewcard" hidden>
-    <div class="row" style="justify-content:space-between"><h2>Reviews</h2><button class="alt" id="rv-reload">Vernieuwen</button></div>
-    <p>Reviews van spelers (via de reviewmail). Met <b>Online zetten</b> verschijnt een review op de homepage onder "Wat spelers zeggen" (binnen 10 minuten). Alleen reviews waarbij de speler toestemming gaf, kun je online zetten.</p>
+    <div class="head"><h2>Reviews</h2><button class="alt sm" id="rv-reload">Vernieuwen</button></div>
+    <p class="note">Met <b>Online zetten</b> verschijnt een review op de homepage onder "Wat spelers zeggen" (binnen 10 minuten). Alleen reviews waarbij de speler toestemming gaf, kun je online zetten.</p>
     <table><thead><tr><th>Datum</th><th>Stad · code</th><th>Sterren</th><th>Review</th><th></th></tr></thead><tbody id="rv-rows"></tbody></table>
     <p class="msg" id="rv-msg"></p>
   </div>
@@ -89,7 +159,7 @@
   <div class="card" id="cleancard" hidden>
     <h2>Opruimen (privacy)</h2>
     <p>Wist foto's die ouder zijn dan 7 dagen, en wist spellen helemaal (namen, scores, foto's) zodra de speeldatum 30 dagen voorbij is. De boeking zelf blijft bewaard voor je administratie. Druk hier bijvoorbeeld één keer per week op.</p>
-    <div class="row" style="margin-top:12px"><button id="clean">Opruimen</button><span class="msg" id="cmsg"></span></div>
+    <div class="row"><button id="clean">Opruimen</button><span class="msg" id="cmsg"></span></div>
   </div>
 </main>
 <script src="firebase-config.js"></script>
@@ -107,7 +177,10 @@
   var SITE = location.origin + location.pathname.replace(/admin\.html$/, '');
   // every city has its own site; this page lives on the Milan one
   var SITES = {}, CITYNAME = {};
-  Object.keys(CL).forEach(function(k) { SITES[k] = CL[k].site; CITYNAME[k] = CL[k].nameNl; var o = document.createElement('option'); o.value = k; o.textContent = CL[k].nameNl; $('city').appendChild(o); });
+  Object.keys(CL).forEach(function(k) { SITES[k] = CL[k].site; CITYNAME[k] = CL[k].nameNl; });
+  Object.keys(CL).sort(function(a, b) { return CL[a].nameNl.localeCompare(CL[b].nameNl, 'nl'); }).forEach(function(k) {
+    ['city', 'gcity'].forEach(function(id) { var o = document.createElement('option'); o.value = k; o.textContent = CL[k].nameNl; $(id).appendChild(o); });
+  });
   function site(city) { return SITES[city] || SITE; }
   function $(id) { return document.getElementById(id); }
   function link(code, city) { return site(city) + '?code=' + encodeURIComponent(code); }
@@ -124,6 +197,17 @@
   if (window.PC_FIREBASE.appCheckKey && firebase.appCheck) { try { var AC = firebase.appCheck, K = window.PC_FIREBASE.appCheckKey; AC().activate(window.PC_FIREBASE.appCheckProvider === 'enterprise' && AC.ReCaptchaEnterpriseProvider ? new AC.ReCaptchaEnterpriseProvider(K) : K, true); } catch (e) {} }
   var auth = firebase.auth(), db = firebase.firestore();
 
+  $('signin2').addEventListener('click', function() { $('signin').click(); });
+  // ---------- tabs (the last one is remembered in this browser) ----------
+  var PANELS = ['maker', 'listcard', 'contentcard', 'reviewcard', 'cleancard'];
+  function show(t) {
+    if (PANELS.indexOf(t) < 0) t = 'maker';
+    PANELS.forEach(function(p) { $(p).hidden = p !== t; });
+    [].forEach.call(document.querySelectorAll('#tabs button'), function(b) { b.classList.toggle('on', b.dataset.tab === t); });
+    try { localStorage.setItem('pg-admin-tab', t); } catch (e) {}
+  }
+  $('tabs').addEventListener('click', function(e) { var b = e.target.closest('button'); if (b) show(b.dataset.tab); });
+  [].forEach.call(document.querySelectorAll('.stat'), function(el) { el.addEventListener('click', function() { if (el.dataset.f) setFilter(el.dataset.f); show(el.dataset.go); }); });
   $('signin').addEventListener('click', function() {
     if (auth.currentUser) { auth.signOut(); return; }
     auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(e) { $('who').textContent = 'Inloggen lukte niet: ' + (e.code || e.message); });
@@ -131,8 +215,10 @@
   auth.onAuthStateChanged(function(u) {
     $('signin').textContent = u ? 'Uitloggen' : 'Inloggen met Google';
     $('who').textContent = u ? 'Ingelogd als ' + u.email : '';
-    $('maker').hidden = $('listcard').hidden = $('cleancard').hidden = $('contentcard').hidden = $('reviewcard').hidden = !u;
-    if (u) { load(); contentStatus(); loadReviews(); }
+    $('login').hidden = !!u; $('tabs').hidden = $('stats').hidden = !u;
+    if (!u) { PANELS.forEach(function(p) { $(p).hidden = true; }); return; }
+    var t = 'maker'; try { t = localStorage.getItem('pg-admin-tab') || 'maker'; } catch (e) {}
+    show(t); load(); contentStatus(); loadReviews();
   });
 
   async function load() {
@@ -142,21 +228,46 @@
       try { (await db.collection('bookings').get()).docs.forEach(function(d) { books[d.id] = d.data(); }); } catch (e) {}
       var games = snap.docs.map(function(d) { var g = d.data(); g.code = d.id; if (books[d.id]) { g.label = books[d.id].label; g.email = books[d.id].email; g.mailed = books[d.id].mail; } return g; });
       games.sort(function(a, b) { return (b.created ? b.created.toMillis() : 0) - (a.created ? a.created.toMillis() : 0); });
-      $('rows').innerHTML = '';
-      games.forEach(function(g) {
-        var live = g.active === true && (!g.expires || g.expires.toMillis() > Date.now());
-        var tr = document.createElement('tr'); if (!live) tr.className = 'off';
-        tr.innerHTML = '<td class="code">' + esc(g.code) + '<br><span class="tag' + (live ? '' : ' no') + '">' + (live ? 'actief' : (g.active ? 'verlopen' : 'uit')) + '</span></td>'
-          + '<td>' + esc(g.label || '') + '<br><span class="tag">' + esc(CITYNAME[g.city || 'milan'] || g.city) + '</span></td><td>' + (g.players || '–') + '</td><td>' + (g.playDate ? day(g.playDate) : day(g.expires)) + '</td>'
-          + '<td><div class="row"><button class="alt" data-a="copy">Link</button><button class="alt" data-a="check">Check</button>' + (g.email ? '<button class="alt" data-a="mail" title="' + esc(g.email) + '">' + (g.mailed ? 'Gemaild ✓' : 'Mail') + '</button>' : '') + '<button class="alt" data-a="toggle">' + (g.active ? 'Zet uit' : 'Zet aan') + '</button><button class="alt" data-a="del">Wissen</button></div></td>';
-        tr.addEventListener('click', function(e) { var b = e.target.closest('button'); if (b) act(b, g); });
-        $('rows').appendChild(tr);
-      });
-      $('lmsg').textContent = games.length ? '' : 'Nog geen spelcodes.';
+      GAMES = games; renderGames(); stats(); renderCities();
     } catch (e) {
       $('lmsg').textContent = e.code === 'permission-denied' ? 'Dit account is geen beheerder.' : 'Laden lukte niet: ' + (e.code || e.message);
       $('maker').hidden = e.code === 'permission-denied';
     }
+  }
+  var GAMES = [], GF = 'actief', CONTENT = null, PENDING = 0;
+  function isLive(g) { return g.active === true && (!g.expires || g.expires.toMillis() > Date.now()); }
+  function playDay(g) { return g.playDate || (g.expires && g.expires.toDate ? addDays(g.expires.toDate().toISOString().slice(0, 10), -2) : ''); }
+  function setFilter(f) { GF = f; [].forEach.call(document.querySelectorAll('#gfilter button'), function(b) { b.classList.toggle('on', b.dataset.f === f); }); renderGames(); }
+  $('gfilter').addEventListener('click', function(e) { var b = e.target.closest('button'); if (b) setFilter(b.dataset.f); });
+  $('gsearch').addEventListener('input', renderGames); $('gcity').addEventListener('change', renderGames);
+  function renderGames() {
+    var q = $('gsearch').value.trim().toLowerCase(), city = $('gcity').value, t = today(), week = addDays(t, 7);
+    var list = GAMES.filter(function(g) {
+      if (city && (g.city || 'milan') !== city) return false;
+      if (GF === 'actief' && !isLive(g)) return false;
+      if (GF === 'komend') { var d = playDay(g); if (!isLive(g) || !d || d < t) return false; }
+      if (q && (g.code + ' ' + (g.label || '') + ' ' + (g.email || '') + ' ' + (CITYNAME[g.city || 'milan'] || '')).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    if (GF === 'komend') list.sort(function(a, b) { return playDay(a) < playDay(b) ? -1 : 1; });
+    $('rows').innerHTML = '';
+    list.forEach(function(g) {
+        var live = isLive(g);
+        var tr = document.createElement('tr'); if (!live) tr.className = 'off';
+        tr.innerHTML = '<td class="code">' + esc(g.code) + '<br><span class="tag' + (live ? '' : ' no') + '">' + (live ? 'actief' : (g.active ? 'verlopen' : 'uit')) + '</span></td>'
+          + '<td>' + esc(g.label || '') + '<br><span class="tag city">' + esc(CITYNAME[g.city || 'milan'] || g.city) + '</span></td><td>' + (g.players || '–') + '</td><td>' + (g.playDate ? day(g.playDate) : day(g.expires)) + '</td>'
+          + '<td><div class="row"><button class="alt" data-a="copy">Link</button><button class="alt" data-a="check">Check</button>' + (g.email ? '<button class="alt" data-a="mail" title="' + esc(g.email) + '">' + (g.mailed ? 'Gemaild ✓' : 'Mail') + '</button>' : '') + '<button class="alt" data-a="toggle">' + (g.active ? 'Zet uit' : 'Zet aan') + '</button><button class="alt" data-a="del">Wissen</button></div></td>';
+        tr.addEventListener('click', function(e) { var b = e.target.closest('button'); if (b) act(b, g); });
+        $('rows').appendChild(tr);
+    });
+    $('lmsg').textContent = !GAMES.length ? 'Nog geen spelcodes.' : (list.length ? list.length + ' van ' + GAMES.length + ' spelcodes.' : 'Geen spelcodes met dit filter.');
+  }
+  function stats() {
+    var t = today(), week = addDays(t, 7), live = GAMES.filter(isLive), soon = live.filter(function(g) { var d = playDay(g); return d && d >= t && d <= week; });
+    $('s-live').textContent = live.length; $('s-soon').textContent = soon.length; $('n-games').textContent = live.length || '';
+    if (CONTENT) { var ok = Object.keys(CITYNAME).filter(function(c) { return CONTENT[c]; }).length, miss = Object.keys(CITYNAME).length - ok;
+      $('s-cities').textContent = ok; $('n-cities').textContent = miss ? miss + ' mist' : ok; $('n-cities').className = miss ? 'hot' : ''; $('s-cities').parentNode.classList.toggle('warn', !!miss); }
+    $('s-rev').textContent = PENDING; $('n-reviews').textContent = PENDING || ''; $('n-reviews').className = PENDING ? 'hot' : ''; $('s-rev').parentNode.classList.toggle('warn', !!PENDING);
   }
   async function act(b, g) {
     if (b.dataset.a === 'copy') { copy(link(g.code, g.city || 'milan'), b); return; }
@@ -185,12 +296,36 @@
   // ---------- city content (packs) ----------
   async function pack(city) { var d = await db.doc('content/' + city).get(); return d.exists ? d.data() : null; }
   async function contentStatus() {
-    var h = [];
-    for (var c of Object.keys(CITYNAME)) {
-      try { var p = await pack(c); h.push('<div><b>' + esc(CITYNAME[c]) + ':</b> ' + (p ? 'versie van ' + esc(String(p.built || '').replace('T', ' ')) + ' (' + Math.round((p.json || '').length / 1024) + ' kB)' : '<span style="color:#FF9A92">nog niet geüpload</span>') + '</div>'); }
-      catch (e) { h.push('<div><b>' + esc(CITYNAME[c]) + ':</b> ' + esc(e.code || e.message) + '</div>'); }
-    }
-    $('cstatus').innerHTML = h.join('');
+    $('csum').textContent = 'Laden…';
+    var keys = Object.keys(CITYNAME), res = await Promise.all(keys.map(function(c) { return pack(c).then(function(p) { return p ? { built: p.built || '', kb: Math.round((p.json || '').length / 1024) } : null; }, function(e) { return { err: e.code || e.message }; }); }));
+    CONTENT = {}; keys.forEach(function(c, i) { CONTENT[c] = res[i]; });
+    renderCities(); stats();
+  }
+  var CSORT = 'new';
+  $('csort').addEventListener('click', function(e) { var b = e.target.closest('button'); if (!b) return; CSORT = b.dataset.s; [].forEach.call(this.children, function(x) { x.classList.toggle('on', x === b); }); renderCities(); });
+  $('csearch').addEventListener('input', renderCities); $('creload').addEventListener('click', contentStatus);
+  function when(b) { var d = new Date(String(b).replace(' ', 'T')); return isNaN(d) ? String(b) : d.toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' }) + ' · ' + d.toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' }); }
+  function renderCities() {
+    if (!CONTENT) return;
+    var q = $('csearch').value.trim().toLowerCase(), keys = Object.keys(CITYNAME), live = {};
+    GAMES.forEach(function(g) { if (isLive(g)) live[g.city || 'milan'] = (live[g.city || 'milan'] || 0) + 1; });
+    keys.sort(function(a, b) {
+      var pa = CONTENT[a], pb = CONTENT[b];
+      if (!pa !== !pb) return pa ? 1 : -1;                       // missing ones first
+      if (CSORT === 'new' && pa && pb && pa.built !== pb.built) return pa.built < pb.built ? 1 : -1;
+      return CITYNAME[a].localeCompare(CITYNAME[b], 'nl');
+    });
+    var fresh = Date.now() - 48 * 3600000, newest = null;
+    $('cstatus').innerHTML = keys.filter(function(c) { return !q || CITYNAME[c].toLowerCase().indexOf(q) >= 0 || c.indexOf(q) >= 0; }).map(function(c) {
+      var p = CONTENT[c], n = live[c] ? ' · ' + live[c] + ' actief' : '';
+      if (!p) return '<div class="ct miss"><b>' + esc(CITYNAME[c]) + '</b><span>nog niet geüpload</span></div>';
+      if (p.err) return '<div class="ct miss"><b>' + esc(CITYNAME[c]) + '</b><span>' + esc(p.err) + '</span></div>';
+      var isNew = Date.parse(String(p.built).replace(' ', 'T')) > fresh;
+      return '<div class="ct' + (isNew ? ' fresh' : '') + '" title="' + esc(CITYNAME[c] + ': versie van ' + String(p.built).replace('T', ' ') + ' (' + p.kb + ' kB)') + '"><b>' + esc(CITYNAME[c]) + (isNew ? '<em>nieuw</em>' : '') + '</b><span>' + esc(when(p.built)) + '</span><span>' + p.kb + ' kB' + n + '</span></div>';
+    }).join('');
+    keys.forEach(function(c) { var p = CONTENT[c]; if (p && p.built && (!newest || p.built > CONTENT[newest].built)) newest = c; });
+    var ok = keys.filter(function(c) { return CONTENT[c] && !CONTENT[c].err; }).length;
+    $('csum').textContent = ok + ' van ' + keys.length + ' steden hebben stadsinhoud' + (newest ? ' · laatst bijgewerkt: ' + CITYNAME[newest] + ', ' + when(CONTENT[newest].built) : '') + '.';
   }
   /** Onzichtbaar kenmerk per spelcode in de stadsinhoud (games/<code>/kv/pack): de spelcode, als tekens zonder breedte
    *  (U+200B = 0, U+200C = 1, tussen twee U+2060) midden in elke drankjesnotitie. Lekt er ooit een route of quiz, dan zegt
@@ -327,7 +462,7 @@
         var cells = [when, (CITYNAME[it.city] || it.city) + ' · ' + it.code, '★'.repeat(r.stars) + '☆'.repeat(5 - r.stars), (r.text || '–') + (r.name ? ' — ' + r.name : '') + (r.consent ? '' : ' (geen toestemming)')];
         cells.forEach(function(t) { var td = document.createElement('td'); td.textContent = t; tr.appendChild(td); });
         var td = document.createElement('td'), btn = document.createElement('button');
-        btn.className = r.public ? 'alt' : ''; btn.textContent = r.public ? 'Offline halen' : 'Online zetten';
+        btn.className = r.public ? 'alt sm' : 'sm'; btn.textContent = r.public ? 'Offline halen' : 'Online zetten';
         btn.disabled = !r.consent || !r.text; if (!r.text) btn.title = 'Zonder tekst verschijnt een review niet op de site';
         btn.onclick = async function() {
           btn.disabled = true;
@@ -346,7 +481,8 @@
         };
         td.appendChild(btn); tr.appendChild(td); tb.appendChild(tr);
       });
-      $('rv-msg').textContent = list.length ? list.length + ' review' + (list.length === 1 ? '' : 's') + '.' : 'Nog geen reviews.';
+      PENDING = list.filter(function(it) { return it.r.consent && it.r.text && !it.r.public; }).length; stats();
+      $('rv-msg').textContent = list.length ? list.length + ' review' + (list.length === 1 ? '' : 's') + (PENDING ? ', waarvan ' + PENDING + ' met toestemming nog niet online' : '') + '.' : 'Nog geen reviews.';
     } catch (e) { $('rv-msg').textContent = 'Laden lukte niet: ' + (e.code || e.message); }
   }
   $('rv-reload').addEventListener('click', loadReviews);
