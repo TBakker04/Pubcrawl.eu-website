@@ -34,4 +34,5 @@ Disallow: /breda/
 Disallow: /munich/
 Disallow: /brussels/
 Disallow: /manchester/
+Disallow: /warsaw/
 Sitemap: https://pubgolf.eu/sitemap.xml
