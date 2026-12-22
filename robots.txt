@@ -31,4 +31,5 @@ Disallow: /ghent/
 Disallow: /edinburgh/
 Disallow: /athens/
 Disallow: /breda/
+Disallow: /munich/
 Sitemap: https://pubgolf.eu/sitemap.xml

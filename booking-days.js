@@ -23,4 +23,13 @@
     if (cur && cur.disabled) { var first = opts.filter(function (o) { return !o.disabled; })[0]; if (first) sel.selectedIndex = opts.indexOf(first); }
   }
   date.addEventListener('change', apply); date.addEventListener('input', apply); apply();
+  // a day on which no start time works at all (Munich: too many bars on the route closed on Sundays and Mondays): say so, and block the booking
+  var msg = form.querySelector('[data-msg]'), en = document.documentElement.lang === 'en';
+  var NO = en ? 'On this day too many bars on the route are closed. Pick another day.' : 'Op deze dag zijn te veel bars op de route dicht. Kies een andere dag.';
+  function none() { return date.value && opts.every(function (o) { return o.disabled; }); }
+  function tell() { if (!msg) return; if (none()) msg.textContent = NO; else if (msg.textContent === NO) msg.textContent = ''; }
+  date.addEventListener('change', tell);
+  form.addEventListener('click', function (e) {   // the capture phase on the form runs before the page's own click handler on the button
+    if (e.target.closest && e.target.closest('[data-book]') && none()) { e.stopPropagation(); e.preventDefault(); tell(); }
+  }, true);
 })();
