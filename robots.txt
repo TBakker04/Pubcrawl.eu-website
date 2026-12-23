@@ -40,4 +40,5 @@ Disallow: /groningen/
 Disallow: /hamburg/
 Disallow: /paris/
 Disallow: /liverpool/
+Disallow: /maastricht/
 Sitemap: https://pubgolf.eu/sitemap.xml
