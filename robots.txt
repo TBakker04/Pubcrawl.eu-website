@@ -43,4 +43,5 @@ Disallow: /liverpool/
 Disallow: /maastricht/
 Disallow: /stockholm/
 Disallow: /bratislava/
+Disallow: /belfast/
 Sitemap: https://pubgolf.eu/sitemap.xml
