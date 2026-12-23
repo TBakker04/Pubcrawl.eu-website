@@ -44,4 +44,5 @@ Disallow: /maastricht/
 Disallow: /stockholm/
 Disallow: /bratislava/
 Disallow: /belfast/
+Disallow: /eindhoven/
 Sitemap: https://pubgolf.eu/sitemap.xml
