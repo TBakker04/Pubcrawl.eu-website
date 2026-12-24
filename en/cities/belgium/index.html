@@ -132,8 +132,20 @@ a{color:#F2D16B}a:hover{color:#FFFFFF}
 .oc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .oc a{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#F7F5F0;font-weight:800;font-size:15px}
 .oc img{display:block;width:100%;height:auto;border-radius:8px;transition:transform .2s ease}.oc a:hover img{transform:translateY(-4px)}
-@media (max-width: 900px){.ch{grid-template-columns:1fr;gap:28px}.ch img{margin:0;max-width:260px}.pk{grid-template-columns:1fr}.oc{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width: 560px){.oc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nw{white-space:nowrap}
+.mp{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px;align-items:start}
+.mapc{background:radial-gradient(ellipse at 60% 30%,#134A37 0%,#0E3B2C 60%,#07211A 100%);border-radius:18px;padding:18px;position:sticky;top:90px}
+.cmap{display:block;width:100%;height:auto;max-height:640px}.cmap a text{paint-order:stroke;stroke:#0E3B2C;stroke-width:5px;stroke-linejoin:round}
+.cmap a:hover circle,.cmap a:focus circle{fill:#F2D16B}.cmap a:hover text{fill:#F2D16B}
+.mp .pk{grid-template-columns:1fr}
+.how3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.3fr);gap:24px;align-items:stretch}
+.how3 .st{border-top:2px solid #F2D16B;padding-top:16px;display:flex;flex-direction:column;gap:8px}
+.how3 .st i{font-style:normal;font-family:'Anton',Impact,sans-serif;font-size:40px;line-height:1;color:#F2D16B}
+.how3 .st b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:24px;line-height:1.05;text-transform:uppercase}
+.how3 .st span{font-size:16px;line-height:1.5;color:#E4ECE8}
+.how3 figure{align-self:center}
+@media (max-width: 900px){.ch{grid-template-columns:1fr;gap:28px}.ch img{display:none}.pk{grid-template-columns:1fr}.mp{grid-template-columns:1fr;gap:24px}.mapc{position:static;max-width:520px}
+.how3{grid-template-columns:1fr}.oc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 0 8px;scrollbar-width:none}.oc::-webkit-scrollbar{display:none}.oc a{flex:0 0 38%;scroll-snap-align:start}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Pub Golf in Belgium: the Pub Crawl Game in 3 Cities", "description": "Pub golf in Belgium: a ready-made pub crawl game in Antwerpen, Gent and Brussel. Challenges, quiz and live scoreboard. €5 per group.", "url": "https://pubgolf.eu/en/cities/belgium/", "inLanguage": "en", "about": {"@type": "Country", "name": "Belgium"}, "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Pubgolf Antwerpen", "url": "https://pubgolf.eu/en/cities/antwerpen/"}, {"@type": "ListItem", "position": 2, "name": "Pubgolf Gent", "url": "https://pubgolf.eu/en/cities/ghent/"}, {"@type": "ListItem", "position": 3, "name": "Pubgolf Brussel", "url": "https://pubgolf.eu/en/cities/brussels/"}]}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Pubgolf", "item": "https://pubgolf.eu/en/"}, {"@type": "ListItem", "position": 2, "name": "All Pubgolf cities", "item": "https://pubgolf.eu/en/cities/"}, {"@type": "ListItem", "position": 3, "name": "Belgium", "item": "https://pubgolf.eu/en/cities/belgium/"}]}</script>
@@ -176,7 +188,7 @@ a{color:#F2D16B}a:hover{color:#FFFFFF}
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Pubgolf</a> › <a href="/en/cities/">All Pubgolf cities</a> › <span aria-current="page">Belgium</span></nav>
 <div class="ch">
 <div style="display: flex; flex-direction: column; gap: 20px">
-<div class="bkick" style="color: #F2D16B">PUB GOLF IN BELGIUM · 3 CITIES</div>
+<div class="bkick" style="color: #F2D16B">PUB GOLF IN BELGIUM <span class="nw">· 3 CITIES</span></div>
 <h1 class="ant" style="margin: 0; font-size: clamp(52px, 7vw, 96px); line-height: .92; text-transform: uppercase">Pub golf in <br><span style="color: #F2D16B">Belgium</span></h1>
 <p style="margin: 0; max-width: 640px; font-size: 19px; line-height: 1.6; color: #E4ECE8">Belgium is Europe’s beer country: hundreds of speciality beers, each with its own glass, and cafés that have poured the same beer for generations. Pubgolf turns a night out in a Belgian city into a game, with a hand-picked route past the finest cafés, challenges and a city quiz.</p>
 <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center">
@@ -198,18 +210,21 @@ a{color:#F2D16B}a:hover{color:#FFFFFF}
 <a class="card" href="/en/cities/antwerpen/">
 <div class="ph"><img src="/assets/poster_antwerpen.jpg" srcset="/assets/poster_antwerpen_560.webp 560w, /assets/poster_antwerpen.jpg 900w" sizes="(max-width: 560px) 46vw, 420px" alt="Teaser poster Pubgolf Antwerp"></div>
 <span class="ant" style="font-size: 30px; text-transform: uppercase">Antwerp</span>
+<span style="font-size: 14px; line-height: 1.4; color: #2E3F37">15 holes · start on the Mechelseplein</span>
 <span style="align-self: flex-start; font-size: 13px; font-weight: 800; letter-spacing: .04em; color: #F7F5F0; background: #B5121B; border-radius: 999px; padding: 6px 12px">€5 · intro price</span>
 <span class="go" style="font-weight: 800; font-size: 15px">See Pubgolf Antwerp →</span>
 </a>
 <a class="card" href="/en/cities/ghent/">
 <div class="ph"><img src="/assets/poster_ghent.jpg" srcset="/assets/poster_ghent_560.webp 560w, /assets/poster_ghent.jpg 900w" sizes="(max-width: 560px) 46vw, 420px" alt="Teaser poster Pubgolf Gent"></div>
 <span class="ant" style="font-size: 30px; text-transform: uppercase">Gent</span>
+<span style="font-size: 14px; line-height: 1.4; color: #2E3F37">13 holes · start on the Graslei</span>
 <span style="align-self: flex-start; font-size: 13px; font-weight: 800; letter-spacing: .04em; color: #F7F5F0; background: #B5121B; border-radius: 999px; padding: 6px 12px">€5 · intro price</span>
 <span class="go" style="font-weight: 800; font-size: 15px">See Pubgolf Gent →</span>
 </a>
 <a class="card" href="/en/cities/brussels/">
 <div class="ph"><img src="/assets/poster_brussels.jpg" srcset="/assets/poster_brussels_560.webp 560w, /assets/poster_brussels.jpg 900w" sizes="(max-width: 560px) 46vw, 420px" alt="Teaser poster Pubgolf Brussels"></div>
 <span class="ant" style="font-size: 30px; text-transform: uppercase">Brussel</span>
+<span style="font-size: 14px; line-height: 1.4; color: #2E3F37">15 holes · start in Rue des Alexiens</span>
 <span style="align-self: flex-start; font-size: 13px; font-weight: 800; letter-spacing: .04em; color: #F7F5F0; background: #B5121B; border-radius: 999px; padding: 6px 12px">€5 · intro price</span>
 <span class="go" style="font-weight: 800; font-size: 15px">See Pubgolf Brussels →</span>
 </a>
@@ -217,13 +232,29 @@ a{color:#F2D16B}a:hover{color:#FFFFFF}
 </div>
 </section>
 
+<section style="background: #0E3B2C; color: #F7F5F0">
+<div class="bz" style="gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px"><div class="bkick" style="color: #F2D16B">HOW IT WORKS</div><h2 class="ant">Three steps to the first hole</h2></div>
+<div class="how3">
+<div class="st"><i>1</i><b>Pick your city</b><span>Choose a date and start time. Your game code is in your inbox within a minute.</span></div>
+<div class="st"><i>2</i><b>Play the holes</b><span>Every bar is a hole: the drink, the story and the challenge are on your phone. No app, no guide.</span></div>
+<div class="st"><i>3</i><b>Lowest score wins</b><span>A live scoreboard, special holes and a photo book as proof at the end.</span></div>
+<figure style="margin: 0; background: #FFFFFF; color: #111111; border-radius: 14px; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 17px; letter-spacing: 2px; color: #B8901A" aria-label="5 / 5">★★★★★</div><blockquote style="margin: 0; font-size: 16px; line-height: 1.5">“Super geslaagde middag gehad, alle plekken waren gezellig en het was goed te doen kwa afstand lopen!”</blockquote><figcaption style="font-size: 13px; font-weight: 800; letter-spacing: .04em">Sophie · Pubgolf Amsterdam</figcaption></figure>
+</div>
+<a href="/en/how-it-works/" style="color: #F2D16B; font-weight: 800; font-size: 16px">Read the full explanation →</a>
+</div>
+</section>
+
 <section style="background: #FFFFFF; color: #13241C">
 <div class="bz">
 <div style="display: flex; flex-direction: column; gap: 10px"><div class="bkick" style="color: #B5121B">WHICH CITY?</div><h2 class="ant">Which city suits your group?</h2>
 <p style="margin: 0; max-width: 760px; font-size: 18px; line-height: 1.6; color: #2E3F37">Antwerp, Ghent and Brussels each have their own course, with their own stories and special holes. You play with your own group, on your own day.</p></div>
+<div class="mp">
+<div class="mapc"><svg class="cmap" viewBox="0 0 680 547" role="img" aria-label="Map of Belgium with every Pubgolf city"><path d="M305.9 55.9 L318.0 61.8 L329.0 63.2 L333.7 60.5 L330.7 45.5 L339.5 37.6 L349.1 33.9 L353.7 40.3 L362.6 47.0 L369.6 47.0 L388.7 30.0 L393.1 33.4 L397.3 39.4 L398.1 44.3 L398.8 49.5 L403.1 51.7 L418.1 50.4 L425.7 41.3 L431.7 35.4 L436.0 39.4 L438.2 50.7 L442.4 65.7 L460.3 82.2 L475.4 86.9 L494.0 83.7 L501.4 80.7 L506.4 83.2 L511.2 92.0 L522.0 102.1 L544.4 109.3 L551.2 113.2 L556.1 119.9 L554.7 129.7 L544.0 153.6 L542.6 160.7 L544.0 163.2 L542.0 167.6 L528.1 183.6 L526.7 189.3 L531.4 198.7 L535.3 206.3 L535.3 206.3 L543.6 210.0 L551.4 211.2 L566.2 211.7 L582.2 212.4 L584.0 216.9 L601.7 229.9 L607.2 240.3 L620.0 250.1 L609.4 262.9 L611.1 268.3 L614.8 274.2 L629.2 277.7 L636.4 285.8 L636.9 298.6 L640.0 319.3 L610.5 339.7 L602.0 362.9 L601.4 367.3 L600.3 366.6 L597.0 358.9 L591.7 359.2 L579.4 356.0 L562.3 376.7 L554.5 393.9 L550.0 406.7 L543.1 416.8 L541.7 427.6 L542.6 432.3 L540.3 438.2 L540.1 444.4 L550.0 456.4 L552.5 463.1 L564.4 484.5 L560.8 492.4 L557.8 501.0 L554.2 506.9 L550.3 510.8 L537.8 510.6 L522.2 513.3 L511.5 517.5 L506.1 517.5 L494.8 506.9 L482.1 490.7 L474.0 483.0 L470.4 476.4 L460.4 473.7 L446.2 465.8 L436.4 456.9 L427.9 451.8 L416.0 449.0 L406.2 449.3 L403.2 434.8 L402.1 418.0 L394.0 406.9 L405.1 363.6 L398.5 359.4 L391.3 362.9 L381.0 373.2 L376.0 385.5 L373.1 396.6 L355.7 406.9 L328.2 410.6 L298.0 406.9 L293.8 404.0 L291.9 401.0 L291.9 397.1 L294.0 391.2 L299.3 384.0 L300.5 374.0 L295.2 365.1 L291.6 361.6 L293.0 353.3 L297.1 342.4 L297.9 336.5 L277.4 318.1 L262.7 314.4 L248.3 313.6 L237.6 311.7 L231.1 312.4 L226.6 317.8 L221.9 321.8 L218.5 317.1 L212.2 284.6 L207.2 279.7 L188.8 274.2 L163.6 272.3 L156.9 266.1 L153.3 251.6 L151.0 233.9 L142.7 216.9 L138.5 212.7 L131.0 205.3 L117.8 208.3 L102.0 218.1 L92.7 220.8 L89.2 221.8 L76.6 212.2 L62.5 197.4 L51.3 181.4 L48.4 172.6 L51.9 162.0 L47.8 153.6 L41.7 138.6 L40.0 127.0 L108.0 85.6 L149.4 64.2 L168.9 57.8 L173.6 79.2 L177.2 85.9 L181.9 90.3 L188.0 91.3 L195.0 85.9 L204.9 80.5 L220.8 82.9 L232.4 88.1 L236.5 93.5 L244.1 98.4 L255.2 99.7 L276.8 90.1 L297.6 75.3 L303.5 65.0 L305.9 55.9 Z" fill="#134A37" stroke="#F2D16B" stroke-width="2" stroke-linejoin="round"/><g font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="16" fill="#F7F5F0"><a href="/en/cities/antwerpen/"><circle cx="333.3" cy="96.8" r="7.5" fill="#B5121B" stroke="#F7F5F0" stroke-width="2.5"/><text x="348.3" y="101.8">Antwerpen</text></a><a href="/en/cities/ghent/"><circle cx="227.6" cy="137.1" r="7.5" fill="#B5121B" stroke="#F7F5F0" stroke-width="2.5"/><text x="242.6" y="142.1">Gent</text></a><a href="/en/cities/brussels/"><circle cx="325.3" cy="188.6" r="7.5" fill="#B5121B" stroke="#F7F5F0" stroke-width="2.5"/><text x="340.3" y="193.6">Brussel</text></a></g></svg></div>
 <ul class="pk">
 <li><b>Brussels:</b> start in the Cellebroersstraat, with surrealism (Ceci n’est pas une pipe) and the Saint Michael hole.</li><li><b>Antwerp:</b> bold and lively, with Brabo, Rubens, a diamond heist and Lange Wapper.</li><li><b>Ghent:</b> medieval and full of students, from the Graslei, with a stolen panel and the Noose Bearers.</li>
 </ul>
+</div>
 </div>
 </section>
 
