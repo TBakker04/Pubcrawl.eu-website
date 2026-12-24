@@ -54,4 +54,5 @@ Disallow: /bologna/
 Disallow: /wroclaw/
 Disallow: /lagos/
 Disallow: /lyon/
+Disallow: /naples/
 Sitemap: https://pubgolf.eu/sitemap.xml
