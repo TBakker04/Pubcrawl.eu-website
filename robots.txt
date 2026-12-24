@@ -51,4 +51,5 @@ Disallow: /dortmund/
 Disallow: /newcastle/
 Disallow: /leuven/
 Disallow: /bologna/
+Disallow: /wroclaw/
 Sitemap: https://pubgolf.eu/sitemap.xml
