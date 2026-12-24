@@ -48,4 +48,5 @@ Disallow: /eindhoven/
 Disallow: /nijmegen/
 Disallow: /glasgow/
 Disallow: /dortmund/
+Disallow: /newcastle/
 Sitemap: https://pubgolf.eu/sitemap.xml
