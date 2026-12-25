@@ -59,4 +59,5 @@ Disallow: /malaga/
 Disallow: /dusseldorf/
 Disallow: /florence/
 Disallow: /riga/
+Disallow: /leeds/
 Sitemap: https://pubgolf.eu/sitemap.xml
