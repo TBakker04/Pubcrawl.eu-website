@@ -60,4 +60,5 @@ Disallow: /dusseldorf/
 Disallow: /florence/
 Disallow: /riga/
 Disallow: /leeds/
+Disallow: /lille/
 Sitemap: https://pubgolf.eu/sitemap.xml
