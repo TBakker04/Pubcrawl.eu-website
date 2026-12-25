@@ -55,4 +55,6 @@ Disallow: /wroclaw/
 Disallow: /lagos/
 Disallow: /lyon/
 Disallow: /naples/
+Disallow: /malaga/
+Disallow: /dusseldorf/
 Sitemap: https://pubgolf.eu/sitemap.xml
