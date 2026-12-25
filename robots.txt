@@ -64,4 +64,5 @@ Disallow: /lille/
 Disallow: /granada/
 Disallow: /zagreb/
 Disallow: /frankfurt/
+Disallow: /bilbao/
 Sitemap: https://pubgolf.eu/sitemap.xml
