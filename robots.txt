@@ -62,4 +62,5 @@ Disallow: /riga/
 Disallow: /leeds/
 Disallow: /lille/
 Disallow: /granada/
+Disallow: /zagreb/
 Sitemap: https://pubgolf.eu/sitemap.xml
