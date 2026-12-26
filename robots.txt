@@ -69,4 +69,5 @@ Disallow: /marseille/
 Disallow: /nice/
 Disallow: /split/
 Disallow: /thessaloniki/
+Disallow: /palma/
 Sitemap: https://pubgolf.eu/sitemap.xml
