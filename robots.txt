@@ -67,4 +67,5 @@ Disallow: /frankfurt/
 Disallow: /bilbao/
 Disallow: /marseille/
 Disallow: /nice/
+Disallow: /split/
 Sitemap: https://pubgolf.eu/sitemap.xml
