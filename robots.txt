@@ -80,4 +80,9 @@ Disallow: /delft/
 Disallow: /alicante/
 Disallow: /albufeira/
 Disallow: /malta/
+Disallow: /bordeaux/
+Disallow: /leipzig/
+Disallow: /graz/
+Disallow: /cork/
+Disallow: /rhodes/
 Sitemap: https://pubgolf.eu/sitemap.xml
