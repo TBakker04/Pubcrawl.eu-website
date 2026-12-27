@@ -70,4 +70,9 @@ Disallow: /nice/
 Disallow: /split/
 Disallow: /thessaloniki/
 Disallow: /palma/
+Disallow: /palermo/
+Disallow: /toulouse/
+Disallow: /poznan/
+Disallow: /turin/
+Disallow: /belgrade/
 Sitemap: https://pubgolf.eu/sitemap.xml
