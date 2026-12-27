@@ -65,7 +65,6 @@
   .ct span { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ct.miss { border-left-color: var(--bad); } .ct.miss span { color: var(--bad); }
   .ct.fresh { border-left-color: var(--gold); }
-  .upl.alt-upl { background: transparent; color: var(--red); box-shadow: inset 0 0 0 2px var(--red); }
   .upl { display: inline-flex; align-items: center; cursor: pointer; padding: 11px 18px; border-radius: 999px; background: var(--red); color: #fff; font-weight: 700; font-size: 15px; }
   .note { font-size: 14px; }
   @media (max-width: 700px) {
@@ -138,9 +137,8 @@
 
   <div class="card" id="contentcard" hidden>
     <div class="head"><h2>Steden</h2><button class="alt sm" id="creload">Vernieuwen</button></div>
-    <p class="note">Route, bars, drankjes, quiz en speciale holes staan niet in de website, maar hier in de database. Upload na elke nieuwe versie de map <b>packs</b> uit de broncode in één keer (of losse <b>&lt;stad&gt;.json</b>-bestanden) en druk daarna op "Bijwerken in actieve spellen". Ongewijzigde steden worden overgeslagen.</p>
-    <div class="row"><label class="upl">Upload map met packs<input type="file" id="packdir" webkitdirectory directory multiple hidden></label>
-    <label class="upl alt-upl">Upload bestand(en)<input type="file" id="packfile" accept="application/json,.json" multiple hidden></label>
+    <p class="note">Route, bars, drankjes, quiz en speciale holes staan niet in de website, maar hier in de database. Upload na elke nieuwe versie <b>packs/&lt;stad&gt;.json</b> uit de broncode en druk daarna op "Bijwerken in actieve spellen".</p>
+    <div class="row"><label class="upl">Upload stadsinhoud (.json)<input type="file" id="packfile" accept="application/json,.json" hidden></label>
     <button class="alt" id="spread">Bijwerken in actieve spellen</button></div>
     <p class="msg" id="pmsg"></p>
     <div class="tools">
@@ -345,36 +343,18 @@
     return JSON.stringify(o);
   }
   async function copyPack(code, p) { await db.doc('games/' + code + '/kv/pack').set({ json: markPack(p.json, code), built: p.built || '', at: Date.now() }); }
-  // Upload one pack, several, or a whole folder (packs/). The city comes from inside the file (p.city), and the file name has to match it,
-  // so a renamed or wrong file is skipped, never written to the wrong city. A pack with the same build stamp as the stored one is skipped.
-  async function uploadPacks(list) {
-    var files = [].filter.call(list || [], function(f) { return /\.json$/i.test(f.name); });
-    if (!files.length) { $('pmsg').textContent = 'Geen .json-bestanden gevonden.'; return; }
-    if (!CONTENT) await contentStatus();
-    var done = [], same = [], skip = [], k = 0;
-    for (var f of files) {
-      k++; $('pmsg').textContent = 'Uploaden… ' + k + ' van ' + files.length;
-      var base = f.name.replace(/\.json$/i, '');
-      try {
-        var txt = await f.text(), p = JSON.parse(txt);
-        if (!p.city || !p.cfg || !p.cfg.holes || !p.cfg.holes.length) { skip.push(f.name + ' (geen stadsinhoud)'); continue; }
-        if (!CITYNAME[p.city]) { skip.push(f.name + ' (' + p.city + ' staat nog niet op de site: eerst de stad publiceren, daarna dit pack opnieuw uploaden)'); continue; }
-        if (base !== p.city) { skip.push(f.name + ' (bevat ' + CITYNAME[p.city] + ', bestandsnaam klopt niet)'); continue; }
-        if (txt.length > 900000) { skip.push(f.name + ' (te groot: ' + Math.round(txt.length / 1024) + ' kB)'); continue; }
-        var cur = CONTENT && CONTENT[p.city];
-        if (cur && !cur.err && p.built && cur.built === p.built) { same.push(CITYNAME[p.city]); continue; }
-        await db.doc('content/' + p.city).set({ json: txt, built: p.built || '', at: Date.now() });
-        done.push(CITYNAME[p.city]);
-      } catch (e) { skip.push(f.name + ' (' + (e.code || e.message) + ')'); }
-    }
-    var m = done.length + ' geüpload' + (done.length ? ': ' + done.join(', ') : '') + '. ' + same.length + ' ongewijzigd.';
-    if (skip.length) m += ' Overgeslagen: ' + skip.join('; ') + '.';
-    if (done.length) m += ' Druk nu op "Bijwerken in actieve spellen".';
-    $('pmsg').textContent = m;
-    contentStatus();
-  }
-  $('packfile').addEventListener('change', function() { var l = [].slice.call(this.files); this.value = ''; uploadPacks(l); });
-  $('packdir').addEventListener('change', function() { var l = [].slice.call(this.files); this.value = ''; uploadPacks(l); });
+  $('packfile').addEventListener('change', async function() {
+    var f = this.files[0]; this.value = ''; if (!f) return;
+    $('pmsg').textContent = 'Uploaden…';
+    try {
+      var txt = await f.text(), p = JSON.parse(txt);
+      if (!p.city || !CITYNAME[p.city] || !p.cfg || !p.cfg.holes || !p.cfg.holes.length) throw { message: 'Dit is geen stadsinhoud (packs/<stad>.json).' };
+      if (txt.length > 900000) throw { message: 'Bestand is te groot (' + Math.round(txt.length / 1024) + ' kB).' };
+      await db.doc('content/' + p.city).set({ json: txt, built: p.built || '', at: Date.now() });
+      $('pmsg').textContent = CITYNAME[p.city] + ' geüpload (' + p.cfg.holes.length + ' holes). Druk nu op "Bijwerken in actieve spellen".';
+      contentStatus();
+    } catch (e) { $('pmsg').textContent = 'Uploaden lukte niet: ' + (e.code || e.message); }
+  });
   $('spread').addEventListener('click', async function() {
     var b = $('spread'); b.disabled = true; $('pmsg').textContent = 'Bezig…';
     try {

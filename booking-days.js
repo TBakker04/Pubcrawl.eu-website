@@ -27,9 +27,21 @@
   var msg = form.querySelector('[data-msg]'), en = document.documentElement.lang === 'en';
   var NO = en ? 'On this day too many bars on the route are closed. Pick another day.' : 'Op deze dag zijn te veel bars op de route dicht. Kies een andere dag.';
   function none() { return date.value && opts.every(function (o) { return o.disabled; }); }
-  function tell() { if (!msg) return; if (none()) msg.textContent = NO; else if (msg.textContent === NO) msg.textContent = ''; }
+  // a summer game (Albufeira: the bars on the Strip only open in late spring and summer): data-season="MM-DD/MM-DD" on the date field
+  var season = (date.getAttribute('data-season') || '').split('/');
+  var MN = en ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+              : ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+  function fmt(md) { var p = md.split('-'); return (+p[1]) + ' ' + MN[+p[0] - 1]; }
+  var OFF = season.length === 2 ? (en ? 'This is a summer game: the bars on the route are only open in late spring and summer. Pick a day from ' + fmt(season[0]) + ' to ' + fmt(season[1]) + '.'
+                                      : 'Dit is een zomerspel: de bars op de route zijn alleen in de late lente en de zomer open. Kies een dag van ' + fmt(season[0]) + ' tot en met ' + fmt(season[1]) + '.') : '';
+  function off() {
+    if (!OFF || !date.value) return false;
+    var md = date.value.slice(5);
+    return season[0] <= season[1] ? (md < season[0] || md > season[1]) : (md < season[0] && md > season[1]);
+  }
+  function tell() { if (!msg) return; if (off()) msg.textContent = OFF; else if (none()) msg.textContent = NO; else if (msg.textContent === NO || msg.textContent === OFF) msg.textContent = ''; }
   date.addEventListener('change', tell);
   form.addEventListener('click', function (e) {   // the capture phase on the form runs before the page's own click handler on the button
-    if (e.target.closest && e.target.closest('[data-book]') && none()) { e.stopPropagation(); e.preventDefault(); tell(); }
+    if (e.target.closest && e.target.closest('[data-book]') && (none() || off())) { e.stopPropagation(); e.preventDefault(); tell(); }
   }, true);
 })();

@@ -1,6 +1,6 @@
 # Pubgolf
 
-> Pubgolf (pubgolf.eu) turns a pub crawl into a game: every bar is a hole, your phone is the scorecard and the lowest score wins. Ready-made routes in 72 European cities, for 2 to 12 players in 2 to 6 teams. 18+. A game, not a drinking contest: alcohol-free drinks count the same.
+> Pubgolf (pubgolf.eu) turns a pub crawl into a game: every bar is a hole, your phone is the scorecard and the lowest score wins. Ready-made routes in 75 European cities, for 2 to 12 players in 2 to 6 teams. 18+. A game, not a drinking contest: alcohol-free drinks count the same.
 
 - Price: €5 per group (introductory price, later €10). One game code for the whole group, sent by email. Erasmus students play for free until 31 January 2027 (code via Instagram DM @pubgolf.eu).
 - How it works: book a city, date and start time; open the link on your phones (no app); walk the route; along the way special holes, a city quiz, photo challenges and a casino alarm every 45 minutes.
@@ -80,6 +80,9 @@
 - [Pubgolf Belgrado](https://pubgolf.eu/en/cities/belgrade/): 12 holes
 - [Pubgolf Salamanca](https://pubgolf.eu/en/cities/salamanca/): 12 holes
 - [Pubgolf Delft](https://pubgolf.eu/en/cities/delft/): 11 holes
+- [Pubgolf Alicante](https://pubgolf.eu/en/cities/alicante/): 12 holes
+- [Pubgolf Albufeira](https://pubgolf.eu/en/cities/albufeira/): 8 holes
+- [Pubgolf Malta](https://pubgolf.eu/en/cities/malta/): 13 holes
 
 ## Pages
 - [Pub crawl as a game: self-guided pub crawl in every city, how it compares with a guided tour](https://pubgolf.eu/en/pub-crawl-game/)

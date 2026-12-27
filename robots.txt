@@ -77,4 +77,7 @@ Disallow: /turin/
 Disallow: /belgrade/
 Disallow: /salamanca/
 Disallow: /delft/
+Disallow: /alicante/
+Disallow: /albufeira/
+Disallow: /malta/
 Sitemap: https://pubgolf.eu/sitemap.xml
