@@ -357,7 +357,8 @@
       var base = f.name.replace(/\.json$/i, '');
       try {
         var txt = await f.text(), p = JSON.parse(txt);
-        if (!p.city || !CITYNAME[p.city] || !p.cfg || !p.cfg.holes || !p.cfg.holes.length) { skip.push(f.name + ' (geen stadsinhoud)'); continue; }
+        if (!p.city || !p.cfg || !p.cfg.holes || !p.cfg.holes.length) { skip.push(f.name + ' (geen stadsinhoud)'); continue; }
+        if (!CITYNAME[p.city]) { skip.push(f.name + ' (' + p.city + ' staat nog niet op de site: eerst de stad publiceren, daarna dit pack opnieuw uploaden)'); continue; }
         if (base !== p.city) { skip.push(f.name + ' (bevat ' + CITYNAME[p.city] + ', bestandsnaam klopt niet)'); continue; }
         if (txt.length > 900000) { skip.push(f.name + ' (te groot: ' + Math.round(txt.length / 1024) + ' kB)'); continue; }
         var cur = CONTENT && CONTENT[p.city];
