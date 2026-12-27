@@ -75,4 +75,6 @@ Disallow: /toulouse/
 Disallow: /poznan/
 Disallow: /turin/
 Disallow: /belgrade/
+Disallow: /salamanca/
+Disallow: /delft/
 Sitemap: https://pubgolf.eu/sitemap.xml
