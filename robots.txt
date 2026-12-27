@@ -85,4 +85,9 @@ Disallow: /leipzig/
 Disallow: /graz/
 Disallow: /cork/
 Disallow: /rhodes/
+Disallow: /tilburg/
+Disallow: /denhaag/
+Disallow: /denbosch/
+Disallow: /arnhem/
+Disallow: /zwolle/
 Sitemap: https://pubgolf.eu/sitemap.xml
