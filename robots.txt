@@ -101,4 +101,5 @@ Disallow: /vilnius/
 Disallow: /gdansk/
 Disallow: /cardiff/
 Disallow: /sunnybeach/
+Disallow: /ibiza/
 Sitemap: https://pubgolf.eu/sitemap.xml
