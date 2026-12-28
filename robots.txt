@@ -102,4 +102,5 @@ Disallow: /gdansk/
 Disallow: /cardiff/
 Disallow: /sunnybeach/
 Disallow: /ibiza/
+Disallow: /lloret/
 Sitemap: https://pubgolf.eu/sitemap.xml
