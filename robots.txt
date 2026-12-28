@@ -95,4 +95,9 @@ Disallow: /birmingham/
 Disallow: /nottingham/
 Disallow: /sofia/
 Disallow: /bristol/
+Disallow: /ljubljana/
+Disallow: /tallinn/
+Disallow: /vilnius/
+Disallow: /gdansk/
+Disallow: /cardiff/
 Sitemap: https://pubgolf.eu/sitemap.xml
