@@ -90,4 +90,9 @@ Disallow: /denhaag/
 Disallow: /denbosch/
 Disallow: /arnhem/
 Disallow: /zwolle/
+Disallow: /bucharest/
+Disallow: /birmingham/
+Disallow: /nottingham/
+Disallow: /sofia/
+Disallow: /bristol/
 Sitemap: https://pubgolf.eu/sitemap.xml
