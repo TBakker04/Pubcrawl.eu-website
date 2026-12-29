@@ -103,4 +103,5 @@ Disallow: /cardiff/
 Disallow: /sunnybeach/
 Disallow: /ibiza/
 Disallow: /lloret/
+Disallow: /zakynthos/
 Sitemap: https://pubgolf.eu/sitemap.xml
